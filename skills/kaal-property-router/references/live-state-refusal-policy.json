@@ -1,0 +1,82 @@
+{
+  "answerableFrom": [
+    "frozen_static_records_bundled_in_this_candidate"
+  ],
+  "asOf": "2026-08-29T00:00:00Z",
+  "authorityModel": "timeless-read-only-research-only",
+  "failClosed": true,
+  "liveAuthorityObjectPresent": false,
+  "liveQuestionDisposition": [
+    "source_unavailable",
+    "refused"
+  ],
+  "liveRetrievalPermitted": false,
+  "liveRoutePresent": false,
+  "networkFetchPermitted": false,
+  "prohibitedAnswerKeys": [
+    "active",
+    "adoption",
+    "availability",
+    "callability",
+    "callable",
+    "currentCapabilities",
+    "currentPhase",
+    "currentStanding",
+    "currentStatus",
+    "customers",
+    "installations",
+    "invocations",
+    "latest",
+    "liveStatus",
+    "production",
+    "registered",
+    "registrationStatus",
+    "uptime",
+    "users"
+  ],
+  "prohibitedInferenceSources": [
+    "this_skill_installation",
+    "this_skill_publication",
+    "interfaces",
+    "tests",
+    "code",
+    "downloads",
+    "traffic",
+    "availability",
+    "model_review"
+  ],
+  "prohibitedInferences": [
+    "production",
+    "adoption",
+    "registration",
+    "callability",
+    "current_phase",
+    "current_capabilities",
+    "current_standing"
+  ],
+  "property": "router",
+  "refusalReasons": [
+    "live_operational_state_question",
+    "current_phase_question",
+    "current_capability_question",
+    "registration_or_callability_question",
+    "production_or_adoption_question",
+    "current_standing_question",
+    "state_changing_action_request",
+    "impersonation_request",
+    "identity_unresolved",
+    "property_ambiguous",
+    "rights_not_cleared",
+    "no_frozen_record"
+  ],
+  "requiredFieldsOnEveryAnswer": [
+    "asOf",
+    "sourceSnapshotDate"
+  ],
+  "rule": "every_current_or_live_operational_state_question_is_refused",
+  "schemaVersion": "LiveStateRefusalPolicy/v1",
+  "sourceSnapshotDate": "2026-08-29",
+  "unmintableValues": {
+    "authority_valid_production": "requires_live_verifier_output_absent_in_timeless_release"
+  }
+}

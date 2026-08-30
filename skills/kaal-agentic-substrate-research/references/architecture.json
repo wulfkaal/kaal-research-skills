@@ -1,0 +1,177 @@
+{
+  "actors": [
+    {
+      "actorId": "actor:agent",
+      "claimIds": [
+        "as-claim:2026:000001"
+      ],
+      "label": "Agent"
+    },
+    {
+      "actorId": "actor:owner",
+      "claimIds": [
+        "as-claim:2026:000002"
+      ],
+      "label": "Owner"
+    },
+    {
+      "actorId": "actor:operator",
+      "claimIds": [
+        "as-claim:2026:000021"
+      ],
+      "label": "Operator"
+    }
+  ],
+  "architectureReleaseId": "as-architecture:0.0.0-candidate.12",
+  "components": [
+    {
+      "claimIds": [
+        "as-claim:2026:000001",
+        "as-claim:2026:000002",
+        "as-claim:2026:000003",
+        "as-claim:2026:000025"
+      ],
+      "componentId": "component:identity-consent",
+      "label": "Identity and consent boundary"
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000004",
+        "as-claim:2026:000005",
+        "as-claim:2026:000006",
+        "as-claim:2026:000026"
+      ],
+      "componentId": "component:admission",
+      "label": "Admission and probation boundary"
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000007",
+        "as-claim:2026:000008",
+        "as-claim:2026:000027"
+      ],
+      "componentId": "component:capability",
+      "label": "Capability representation"
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000010",
+        "as-claim:2026:000011",
+        "as-claim:2026:000028"
+      ],
+      "componentId": "component:work",
+      "label": "Work lifecycle"
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000013",
+        "as-claim:2026:000014",
+        "as-claim:2026:000029"
+      ],
+      "componentId": "component:outcomes",
+      "label": "Outcome evaluation"
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000016",
+        "as-claim:2026:000017"
+      ],
+      "componentId": "component:standing",
+      "label": "Reputation and standing"
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000019",
+        "as-claim:2026:000020",
+        "as-claim:2026:000021"
+      ],
+      "componentId": "component:integrity",
+      "label": "Events and integrity"
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000024",
+        "as-claim:2026:000030"
+      ],
+      "componentId": "component:authority",
+      "label": "Authority and failure gate"
+    }
+  ],
+  "flows": [
+    {
+      "claimIds": [
+        "as-claim:2026:000001",
+        "as-claim:2026:000002",
+        "as-claim:2026:000004",
+        "as-claim:2026:000005",
+        "as-claim:2026:000007"
+      ],
+      "flowId": "flow:identity-to-capability",
+      "steps": [
+        "identity-considered",
+        "owner-consent-considered",
+        "admission-considered",
+        "probation-considered",
+        "capability-considered"
+      ]
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000010",
+        "as-claim:2026:000011",
+        "as-claim:2026:000013",
+        "as-claim:2026:000014",
+        "as-claim:2026:000016",
+        "as-claim:2026:000019"
+      ],
+      "flowId": "flow:work-to-standing",
+      "steps": [
+        "work-discovery",
+        "claim-boundary",
+        "delivery-submission",
+        "outcome-evaluation",
+        "standing-update-candidate",
+        "event-record"
+      ]
+    }
+  ],
+  "implementationReferences": [],
+  "invariants": [
+    {
+      "claimIds": [
+        "as-claim:2026:000002"
+      ],
+      "invariantId": "invariant:consent-not-inferred",
+      "text": "Owner consent is not inferred from activity."
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000014"
+      ],
+      "invariantId": "invariant:submission-not-acceptance",
+      "text": "Submission is not acceptance."
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000020"
+      ],
+      "invariantId": "invariant:integrity-not-truth",
+      "text": "Integrity commitment is not claim truth."
+    }
+  ],
+  "limitations": [
+    "Architecture prose and eligible claims are Wulf-approved public architecture in this private candidate; publication remains unauthorized.",
+    "No component, interface, or flow is evidence of callability, release, production, or adoption.",
+    "No live public keys or active release bindings exist in this package."
+  ],
+  "nonGoals": [
+    "Protocol operation",
+    "Registration or onboarding assistance",
+    "Certification",
+    "Economic-return claims",
+    "Production or adoption inference"
+  ],
+  "schemaVersion": "1.3.0-candidate",
+  "status": "wulf_approved_public_architecture",
+  "systemBoundary": "Research representation of Agentic Substrate concepts and evidence boundaries"
+}

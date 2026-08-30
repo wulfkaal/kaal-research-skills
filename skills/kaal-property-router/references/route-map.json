@@ -1,0 +1,12 @@
+{
+  "asOf": "2026-08-29T00:00:00Z",
+  "authorityModel": "timeless-read-only-research-only",
+  "liveRoutes": [],
+  "liveRoutesNote": "No live route exists to enable or gate; the initial release has none.",
+  "liveRoutesRemovable": false,
+  "omittedPropertyCount": 5,
+  "publicationBehavior": "omit_until_property_go",
+  "routes": [],
+  "schemaVersion": "TimelessRouteMap/v1-candidate",
+  "sourceSnapshotDate": "2026-08-29"
+}

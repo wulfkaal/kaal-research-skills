@@ -1,0 +1,158 @@
+# SHA-pinned keyless attestation workflow. Installed, not dispatched.
+# Authenticates BUILD ORIGIN and ARTIFACT INTEGRITY only. Does not authenticate
+# Wulf substantive approval. No repository secrets. Dispatch trigger only.
+# No ${{ }} expressions inside run bodies.
+name: keyless-release
+on:
+  workflow_dispatch:
+    inputs:
+      expected_sha:
+        description: Exact 40-hex commit SHA. Must equal github.sha.
+        required: true
+        type: string
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+concurrency:
+  group: keyless-release-${{ github.sha }}
+  cancel-in-progress: false
+env:
+  EXPECTED_REPOSITORY_ID: "1350737818"
+  EXPECTED_REPOSITORY: "wulfkaal/kaal-research-skills"
+  EXPECTED_WORKFLOW_REF_PATH: ".github/workflows/keyless-release.yml"
+  EXPECTED_SKILL_COUNT: "6"
+jobs:
+  guard:
+    name: fail-closed identity and intent guard
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Validate dispatch input shape
+        env:
+          INPUT_EXPECTED_SHA: ${{ inputs.expected_sha }}
+        run: |
+          set -euo pipefail
+          case "${INPUT_EXPECTED_SHA}" in
+            *[!0-9a-f]* | "") echo "::error::expected_sha is not lowercase hex."; exit 1 ;;
+          esac
+          if [ "${#INPUT_EXPECTED_SHA}" -ne 40 ]; then
+            echo "::error::expected_sha is not exactly 40 hex characters."
+            exit 1
+          fi
+      - name: Fail closed unless expected_sha equals github.sha
+        env:
+          INPUT_EXPECTED_SHA: ${{ inputs.expected_sha }}
+          CONTEXT_GITHUB_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          if [ "${INPUT_EXPECTED_SHA}" != "${CONTEXT_GITHUB_SHA}" ]; then
+            echo "::error::expected_sha does not equal github.sha; refusing to build."
+            exit 1
+          fi
+      - name: Fail closed unless repository identity matches
+        env:
+          CONTEXT_REPOSITORY_ID: ${{ github.repository_id }}
+          CONTEXT_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ "${CONTEXT_REPOSITORY_ID}" != "${EXPECTED_REPOSITORY_ID}" ]; then
+            echo "::error::repository numeric ID mismatch; refusing to build."
+            exit 1
+          fi
+          if [ "${CONTEXT_REPOSITORY}" != "${EXPECTED_REPOSITORY}" ]; then
+            echo "::error::repository name mismatch; refusing to build."
+            exit 1
+          fi
+      - name: Fail closed unless event and workflow identity match
+        env:
+          CONTEXT_EVENT_NAME: ${{ github.event_name }}
+          CONTEXT_WORKFLOW_REF: ${{ github.workflow_ref }}
+        run: |
+          set -euo pipefail
+          if [ "${CONTEXT_EVENT_NAME}" != "workflow_dispatch" ]; then
+            echo "::error::event is not workflow_dispatch; refusing to build."
+            exit 1
+          fi
+          case "${CONTEXT_WORKFLOW_REF}" in
+            "${EXPECTED_REPOSITORY}/${EXPECTED_WORKFLOW_REF_PATH}@"*) ;;
+            *) echo "::error::workflow_ref does not match the pinned workflow identity."; exit 1 ;;
+          esac
+      - name: Fail closed on a tag ref
+        env:
+          CONTEXT_REF: ${{ github.ref }}
+        run: |
+          set -euo pipefail
+          case "${CONTEXT_REF}" in
+            refs/tags/*) echo "::error::tag refs are prohibited."; exit 1 ;;
+          esac
+  release:
+    name: archive, attest, and bundle
+    needs: guard
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout the exact approved commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ inputs.expected_sha }}
+          persist-credentials: false
+      - name: Fail closed unless exactly six skill directories are present
+        run: |
+          set -euo pipefail
+          count="$(find skills -mindepth 1 -maxdepth 1 -type d | wc -l | tr -d ' ')"
+          if [ "${count}" != "${EXPECTED_SKILL_COUNT}" ]; then
+            echo "::error::skill parity failed: ${count} of ${EXPECTED_SKILL_COUNT}."
+            exit 1
+          fi
+          test -f freeze.json
+          test -f SHA256SUMS
+          test -f sbom.cdx.json
+          while read -r expected path; do
+            actual="$(sha256sum "${path}" | cut -d' ' -f1)"
+            if [ "${actual}" != "${expected}" ]; then
+              echo "::error::SHA256SUMS mismatch for ${path}"
+              exit 1
+            fi
+          done < SHA256SUMS
+      - name: Build deterministic skills archive
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          tar --sort=name --owner=0 --group=0 --numeric-owner --mtime='2026-08-30T00:00:00Z' -czf dist/kaal-research-skills-candidate14-skills.tgz skills freeze.json SHA256SUMS sbom.cdx.json historical-inputs.json README.md
+          sha256sum dist/kaal-research-skills-candidate14-skills.tgz > dist/SHA256SUMS
+          cp freeze.json dist/freeze.json
+          cp sbom.cdx.json dist/sbom.cdx.json
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@977bb373ede98d70efdf65b84cb5f73e068dcc2a
+        with:
+          subject-path: |
+            dist/kaal-research-skills-candidate14-skills.tgz
+            dist/freeze.json
+            dist/SHA256SUMS
+      - name: Attest SBOM
+        uses: actions/attest-sbom@4651f806c01d8637787e274ac3bdf724ef169f34
+        with:
+          subject-path: dist/kaal-research-skills-candidate14-skills.tgz
+          sbom-path: dist/sbom.cdx.json
+      - name: Download attestation bundle for offline verification
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist/attestations
+          for artifact in dist/kaal-research-skills-candidate14-skills.tgz dist/freeze.json dist/SHA256SUMS; do
+            gh attestation download "${artifact}" \
+              --repo "${EXPECTED_REPOSITORY}" \
+              --output "dist/attestations/$(basename "${artifact}").sigstore.json"
+          done
+      - name: Upload the unsigned archive and attestation bundle
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: kaal-research-skills-candidate14-attestation-bundle
+          path: |
+            dist/kaal-research-skills-candidate14-skills.tgz
+            dist/freeze.json
+            dist/SHA256SUMS
+            dist/sbom.cdx.json
+            dist/attestations/*
+          if-no-files-found: error
+          retention-days: 90

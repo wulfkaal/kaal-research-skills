@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kaal:schema:WulfExactHashApproval:v1",
+  "title": "WulfExactHashApproval/v1",
+  "description": "Substantive, GitHub-independent author approval of one exact successor release. This object is NOT a DSSE envelope, NOT a Sigstore bundle, and NOT a GitHub signature, and must never be encoded, described, or verified as one. It authenticates Wulf A. Kaal's substantive approval only; it asserts nothing about build origin or artifact provenance, which are the exclusive subject of SigstoreBuildProvenancePolicy/v1.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "objectClass",
+    "isDsseEnvelope",
+    "isSigstoreBundle",
+    "isGithubSignature",
+    "approver",
+    "approvalTime",
+    "boundSuccessor",
+    "boundPackages",
+    "approvalScope",
+    "explicitExclusions",
+    "priorApprovalSha256",
+    "effective"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "WulfExactHashApproval/v1"},
+    "objectClass": {"const": "substantive-author-approval"},
+    "isDsseEnvelope": {"const": false},
+    "isSigstoreBundle": {"const": false},
+    "isGithubSignature": {"const": false},
+    "approver": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "orcid", "authorshipEvidence"],
+      "properties": {
+        "name": {"const": "Wulf A. Kaal"},
+        "orcid": {"const": "0009-0008-7840-1847"},
+        "authorshipEvidence": {
+          "type": "string",
+          "enum": ["visibly_wulf_authored_task_attachment", "visibly_wulf_authored_task_message"]
+        }
+      }
+    },
+    "approvalTime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "boundSuccessor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidateVersion",
+        "releaseId",
+        "successorFreezeReceiptSha256",
+        "releaseSetSha256",
+        "rightsManifestSha256",
+        "releaseGraphSha256",
+        "unsignedEnvelopeSha256"
+      ],
+      "properties": {
+        "candidateVersion": {"type": "string", "minLength": 1},
+        "releaseId": {"type": "string", "minLength": 1},
+        "successorFreezeReceiptSha256": {"$ref": "#/$defs/sha256"},
+        "releaseSetSha256": {"$ref": "#/$defs/sha256"},
+        "rightsManifestSha256": {"$ref": "#/$defs/sha256"},
+        "releaseGraphSha256": {"$ref": "#/$defs/sha256"},
+        "unsignedEnvelopeSha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "boundPackages": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "path", "sha256"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"$ref": "#/$defs/sha256"}
+        }
+      }
+    },
+    "approvalScope": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "exact_byte_release_set_approval",
+          "rights_manifest_approval",
+          "research_answer_authority_activation",
+          "public_release_authorization",
+          "attestation_authorization",
+          "workflow_installation_authorization"
+        ]
+      }
+    },
+    "explicitExclusions": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "no_build_provenance_assertion",
+          "no_live_state_authority",
+          "no_current_phase_assertion",
+          "no_adoption_assertion",
+          "no_callability_assertion",
+          "no_registration_assertion",
+          "no_production_assertion",
+          "no_deployment_authorization",
+          "no_routing_activation",
+          "no_distribution_authorization",
+          "no_third_party_content_rights"
+        ]
+      }
+    },
+    "priorApprovalSha256": {
+      "oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]
+    },
+    "effective": {"type": "boolean"},
+    "notes": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "description": "An approval that omits the mandatory provenance-separation exclusion is invalid.",
+      "properties": {
+        "explicitExclusions": {"contains": {"const": "no_build_provenance_assertion"}}
+      }
+    },
+    {
+      "description": "An approval that omits the mandatory live-state exclusion is invalid.",
+      "properties": {
+        "explicitExclusions": {"contains": {"const": "no_live_state_authority"}}
+      }
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

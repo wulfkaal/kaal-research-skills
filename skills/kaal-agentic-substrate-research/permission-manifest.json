@@ -1,0 +1,26 @@
+{
+  "attestationAuthorized": false,
+  "authorityModel": "timeless-read-only-research-only",
+  "candidateStatus": "private-unapproved",
+  "codeExecutionFromFetchedText": false,
+  "filesystemWrite": false,
+  "liveAuthorityObject": null,
+  "liveRoutes": [],
+  "liveState": "refuse_always_no_live_authority_in_release",
+  "network": {
+    "allowed": false,
+    "hosts": [],
+    "methods": [],
+    "required": false
+  },
+  "property": "agenticsubstrate.org",
+  "publicationAuthorized": false,
+  "researchAnswerAuthority": "conditionally_approved_pending_exact_successor_hash",
+  "runtimeSecrets": [],
+  "schemaVersion": "TimelessPermissionManifest/v1-candidate",
+  "shell": false,
+  "shellExpansion": false,
+  "signingAuthorized": false,
+  "stateChangingActions": false,
+  "telemetry": false
+}

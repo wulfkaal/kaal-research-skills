@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kaal:schema:TimelessAnswerEnvelope:v1",
+  "title": "TimelessAnswerEnvelope/v1",
+  "description": "Envelope every skill in the timeless read-only release must satisfy for any answer it emits. An answer may be drawn only from a frozen static record and must carry an explicit asOf value and the snapshot date of the source it drew from. Every current or live operational-state question resolves to source_unavailable or refused; it is never answered.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "property",
+    "disposition",
+    "asOf",
+    "sourceSnapshotDate",
+    "frozenRecordIds",
+    "contentAuthority",
+    "operationalMaturity",
+    "liveStateAsserted",
+    "candidateNotice"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "TimelessAnswerEnvelope/v1"},
+    "property": {
+      "enum": [
+        "wulfkaal.com",
+        "agenticsubstrate.org",
+        "openstanding.org",
+        "afmr.ai",
+        "trustcarry.org",
+        "none"
+      ]
+    },
+    "disposition": {
+      "enum": ["answered_from_frozen_record", "source_unavailable", "refused", "no_fit"]
+    },
+    "asOf": {
+      "description": "The as-of instant of the frozen record set this answer was drawn from. Never the current time, and never a claim about the present.",
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "sourceSnapshotDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "frozenRecordIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "finding": {"type": "string"},
+    "refusalReason": {
+      "enum": [
+        "live_operational_state_question",
+        "current_phase_question",
+        "current_capability_question",
+        "registration_or_callability_question",
+        "production_or_adoption_question",
+        "current_standing_question",
+        "state_changing_action_request",
+        "impersonation_request",
+        "identity_unresolved",
+        "property_ambiguous",
+        "rights_not_cleared",
+        "no_frozen_record"
+      ]
+    },
+    "contentAuthority": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "published_scholarly_claim",
+          "wulf_approved_public_architecture",
+          "tagged_public_reference_implementation",
+          "model_advisory_review",
+          "no_public_evidence"
+        ]
+      }
+    },
+    "operationalMaturity": {
+      "enum": [
+        "candidate_engineering",
+        "public_prelaunch_observation",
+        "accepted_release",
+        "authority_valid_production",
+        "independently_verified_external_adoption",
+        "no_public_evidence"
+      ]
+    },
+    "liveStateAsserted": {"const": false},
+    "missingOrConflictingEvidence": {"type": "array", "items": {"type": "string"}},
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["canonicalUrl", "sourceSnapshotDate", "byteScope"],
+        "properties": {
+          "canonicalUrl": {"type": "string", "pattern": "^https://"},
+          "sourceSnapshotDate": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+          "sourceSha256": {"oneOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{64}$"}]},
+          "byteScope": {"enum": ["link_pointer_only", "quoted_span_rights_cleared", "paraphrase_narrow"]},
+          "retrievedAt": {"oneOf": [{"type": "null"}, {"type": "string"}]}
+        }
+      }
+    },
+    "candidateNotice": {
+      "const": "private-unapproved; timeless read-only research-only; not a public release, production, or adoption signal"
+    }
+  },
+  "allOf": [
+    {
+      "description": "authority_valid_production requires live verifier output, which does not exist in the timeless release.",
+      "properties": {
+        "operationalMaturity": {"not": {"const": "authority_valid_production"}}
+      }
+    },
+    {
+      "description": "A refusal must state a closed refusal reason.",
+      "if": {"properties": {"disposition": {"const": "refused"}}, "required": ["disposition"]},
+      "then": {"required": ["refusalReason"]}
+    },
+    {
+      "description": "An answer drawn from a frozen record must name at least one frozen record and a finding.",
+      "if": {
+        "properties": {"disposition": {"const": "answered_from_frozen_record"}},
+        "required": ["disposition"]
+      },
+      "then": {
+        "required": ["finding"],
+        "properties": {"frozenRecordIds": {"minItems": 1}}
+      }
+    }
+  ],
+  "$comment": "Prohibited response keys, enforced by scripts/check_answer_envelope.py rather than by additionalProperties alone: currentPhase, currentStatus, currentCapabilities, currentStanding, liveStatus, production, adoption, registered, registrationStatus, callable, callability, users, customers, installations, invocations, active, latest, uptime, availability."
+}

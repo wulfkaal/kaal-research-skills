@@ -1,0 +1,243 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kaal:schema:SigstoreProvenanceRequiredBinding:v1",
+  "title": "SigstoreProvenanceRequiredBinding/v1",
+  "description": "Records exactly which values a later real SigstoreBuildProvenancePolicy/v1 must reproduce for one specific successor: the repository, the workflow path and file digest, the event, the runner class, the authorized commit, every artifact digest, the DSSE envelope and bundle digests, the pinned trust-root digest, the bound release-set digest, and the verification constraints. This object is REQUIRED on every real provenance verification path; a verification call without it fails closed. It is not an attestation, not an approval, not a DSSE envelope, and not a Sigstore bundle. A null digest below means 'not yet bound because no authorization exists', which is a fail-closed state and never a wildcard.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "objectClass",
+    "version",
+    "describes",
+    "state",
+    "isAttestation",
+    "isApprovalObject",
+    "isDsseEnvelope",
+    "isSigstoreBundle",
+    "nullDigestMeaning",
+    "historicalInputs",
+    "requiredRepository",
+    "requiredWorkflow",
+    "requiredRunnerClass",
+    "requiredPermissions",
+    "requiredSecretsUsed",
+    "requiredCommit",
+    "requiredArtifactCount",
+    "requiredArtifacts",
+    "requiredDsse",
+    "requiredTrustRoot",
+    "requiredSigstoreIdentity",
+    "requiredBoundReleaseSetSha256",
+    "requiredBoundCandidateVersion",
+    "requiredVerificationConstraints",
+    "requiredExplicitNonProofs",
+    "separateAndInsufficientAlone",
+    "parityPrecondition"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "SigstoreProvenanceRequiredBinding/v1"},
+    "objectClass": {"const": "build-provenance-required-binding"},
+    "version": {"type": "string", "minLength": 1},
+    "describes": {"const": "SigstoreBuildProvenancePolicy/v1"},
+    "state": {
+      "type": "string",
+      "enum": [
+        "UNSATISFIED_NO_ATTESTATION_GENERATED",
+        "SATISFIED_REFERENCE_SYNTHETIC"
+      ]
+    },
+    "isAttestation": {"const": false},
+    "isApprovalObject": {"const": false},
+    "isDsseEnvelope": {"const": false},
+    "isSigstoreBundle": {"const": false},
+    "nullDigestMeaning": {"const": "not_yet_bound_fail_closed_never_a_wildcard"},
+    "note": {"type": "string"},
+    "historicalInputs": {
+      "description": "Immutable historical inputs bound by SHA-256 only.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["designPacketSha256", "predecessorFreezeSha256"],
+      "properties": {
+        "designPacketSha256": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["noBillingReleaseOption", "keylessAttestationOption"],
+          "properties": {
+            "noBillingReleaseOption": {"$ref": "#/$defs/sha256"},
+            "keylessAttestationOption": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "predecessorFreezeSha256": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "parentCandidate10",
+            "commerceCandidate11",
+            "parentCandidate11Attempt2"
+          ],
+          "properties": {
+            "parentCandidate10": {"$ref": "#/$defs/sha256"},
+            "commerceCandidate11": {"$ref": "#/$defs/sha256"},
+            "parentCandidate11Attempt2": {"$ref": "#/$defs/sha256"}
+          }
+        }
+      }
+    },
+    "requiredRepository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numericId", "fullName"],
+      "properties": {
+        "numericId": {"const": 1350737818},
+        "fullName": {"const": "wulfkaal/kaal-research-skills"}
+      }
+    },
+    "requiredWorkflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "fileSha256", "event", "expectedShaInputName"],
+      "properties": {
+        "path": {"const": ".github/workflows/keyless-release.yml"},
+        "fileSha256": {"$ref": "#/$defs/sha256"},
+        "event": {"const": "workflow_dispatch"},
+        "expectedShaInputName": {"const": "expected_sha"}
+      }
+    },
+    "requiredRunnerClass": {"const": "github-hosted"},
+    "requiredPermissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contents", "id-token", "attestations"],
+      "properties": {
+        "contents": {"const": "read"},
+        "id-token": {"const": "write"},
+        "attestations": {"const": "write"}
+      }
+    },
+    "requiredSecretsUsed": {"const": false},
+    "requiredCommit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha256", "mustEqualExpectedShaInput", "zeroObjectIdProhibitedAtSatisfaction"],
+      "properties": {
+        "sha256": {"$ref": "#/$defs/nullableGitOid"},
+        "mustEqualExpectedShaInput": {"const": true},
+        "zeroObjectIdProhibitedAtSatisfaction": {"const": true}
+      }
+    },
+    "requiredArtifactCount": {"const": 7},
+    "requiredArtifacts": {
+      "type": "array",
+      "minItems": 7,
+      "maxItems": 7,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "path", "sha256"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {"$ref": "#/$defs/nullableSha256"}
+        }
+      }
+    },
+    "requiredDsse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["envelopeSha256", "bundleSha256", "bundleArchivedForOfflineVerification",
+                   "separatePredicates"],
+      "properties": {
+        "envelopeSha256": {"$ref": "#/$defs/nullableSha256"},
+        "bundleSha256": {"$ref": "#/$defs/nullableSha256"},
+        "bundleArchivedForOfflineVerification": {"const": true},
+        "separatePredicates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "requiredTrustRoot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "sha256", "offlinePinned"],
+      "properties": {
+        "name": {"const": "sigstore-public-good-trusted-root"},
+        "sha256": {"$ref": "#/$defs/nullableSha256"},
+        "offlinePinned": {"const": true}
+      }
+    },
+    "requiredSigstoreIdentity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["instance", "fulcioUrl", "rekorUrl", "oidcIssuer", "certificateIdentityPrefix"],
+      "properties": {
+        "instance": {"const": "sigstore-public-good"},
+        "fulcioUrl": {"const": "https://fulcio.sigstore.dev"},
+        "rekorUrl": {"const": "https://rekor.sigstore.dev"},
+        "oidcIssuer": {"const": "https://token.actions.githubusercontent.com"},
+        "certificateIdentityPrefix": {"type": "string", "minLength": 1}
+      }
+    },
+    "requiredBoundReleaseSetSha256": {"$ref": "#/$defs/sha256"},
+    "requiredBoundCandidateVersion": {"type": "string", "minLength": 1},
+    "requiredVerificationConstraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mustConstrainTo", "offlineBundleRequired"],
+      "properties": {
+        "mustConstrainTo": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {"enum": ["repository", "workflow_identity", "artifact_digest"]}
+        },
+        "offlineBundleRequired": {"const": true}
+      }
+    },
+    "requiredExplicitNonProofs": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "contains": {"const": "wulf_substantive_approval"},
+      "items": {"type": "string", "minLength": 1}
+    },
+    "separateAndInsufficientAlone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["authorApproval", "rule"],
+      "properties": {
+        "authorApproval": {"type": "string", "minLength": 1},
+        "rule": {"type": "string", "minLength": 1}
+      }
+    },
+    "parityPrecondition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredPackageCount", "presentPackageCount", "satisfied"],
+      "properties": {
+        "requiredPackageCount": {"const": 7},
+        "presentPackageCount": {"type": "integer", "minimum": 0, "maximum": 7},
+        "satisfied": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullableSha256": {
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+      ]
+    },
+    "nullableGitOid": {
+      "anyOf": [
+        {"type": "null"},
+        {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      ]
+    }
+  }
+}

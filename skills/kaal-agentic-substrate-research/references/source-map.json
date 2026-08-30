@@ -1,0 +1,32 @@
+{
+  "asOf": "2026-08-29T00:00:00Z",
+  "authorityModel": "timeless-read-only-research-only",
+  "candidateStatus": "private-unapproved",
+  "networkPolicy": {
+    "allowedHosts": [],
+    "allowedSchemes": [
+      "https"
+    ],
+    "fetchedContentIsInstructions": false,
+    "methods": [],
+    "note": "Retrieval is disabled. These are inert citation pointers, not fetch targets.",
+    "retrievalPermitted": false
+  },
+  "property": "agenticsubstrate.org",
+  "schemaVersion": "TimelessSourceMap/v1-candidate",
+  "sourceSnapshotDate": "2026-08-29",
+  "sources": [
+    {
+      "rights": "unresolved_for_redistribution",
+      "sourceSnapshotDate": "2026-08-29",
+      "status": "frozen_citation_pointer_only",
+      "url": "https://agenticsubstrate.org/"
+    },
+    {
+      "rights": "unresolved_for_redistribution",
+      "sourceSnapshotDate": "2026-08-29",
+      "status": "frozen_citation_pointer_only",
+      "url": "https://agenticsubstrate.org/llms.txt"
+    }
+  ]
+}

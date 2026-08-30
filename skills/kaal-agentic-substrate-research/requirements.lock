@@ -1,0 +1,10 @@
+# Standard library only. No third-party runtime dependency.
+#
+# Candidate.10 pinned `cryptography` for Ed25519 release-root verification and `rfc8785` for JCS
+# canonicalization of a signed authority object. The timeless release removes the Ed25519 release
+# root and every live signed-authority object, so neither dependency exists any more. Build
+# provenance for a later authorized release is keyless, produced by GitHub Actions OIDC and Sigstore
+# Public Good, and is verified from an archived offline bundle rather than by a shipped library.
+#
+# An empty lock is deliberate: nothing may be added here without a new candidate version, because a
+# runtime dependency would reintroduce a supply-chain surface this release does not have.

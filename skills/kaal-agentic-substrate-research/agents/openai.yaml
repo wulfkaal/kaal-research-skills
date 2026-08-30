@@ -1,0 +1,17 @@
+# Inert candidate descriptor. Not registered, not published, not callable.
+# Presence of this file is not evidence of availability, adoption, or registration.
+schema_version: "1.0.0-candidate"
+name: kaal-agentic-substrate-research
+description: >-
+  Timeless read-only research over the frozen Agentic Substrate record set. Refuses every current or
+  live operational-state question.
+authority_model: timeless-read-only-research-only
+as_of: "2026-08-29"
+candidate_status: private-unapproved-no-go-publication
+network_access: false
+state_changing_actions: false
+runtime_secrets: []
+live_routes: []
+endpoints: []
+registration: none
+publication_authorized: false

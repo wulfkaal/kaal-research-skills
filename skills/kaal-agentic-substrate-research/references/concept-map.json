@@ -1,0 +1,167 @@
+{
+  "concepts": [
+    {
+      "claimIds": [
+        "as-claim:2026:000001",
+        "as-claim:2026:000002",
+        "as-claim:2026:000003",
+        "as-claim:2026:000025"
+      ],
+      "conceptId": "as:identity-owner-consent",
+      "definitionStatus": "wulf_approved_public_architecture",
+      "label": "Identity and owner consent",
+      "relations": [
+        {
+          "conceptId": "as:admission-probation",
+          "type": "dependsOn"
+        }
+      ]
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000004",
+        "as-claim:2026:000005",
+        "as-claim:2026:000006",
+        "as-claim:2026:000026"
+      ],
+      "conceptId": "as:admission-probation",
+      "definitionStatus": "wulf_approved_public_architecture",
+      "label": "Admission and probation",
+      "relations": [
+        {
+          "conceptId": "as:capability-expertise",
+          "type": "dependsOn"
+        }
+      ]
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000007",
+        "as-claim:2026:000008",
+        "as-claim:2026:000009",
+        "as-claim:2026:000027"
+      ],
+      "conceptId": "as:capability-expertise",
+      "definitionStatus": "wulf_approved_public_architecture",
+      "label": "Capability and expertise representation",
+      "relations": [
+        {
+          "conceptId": "as:work-lifecycle",
+          "type": "dependsOn"
+        }
+      ]
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000010",
+        "as-claim:2026:000011",
+        "as-claim:2026:000012",
+        "as-claim:2026:000028"
+      ],
+      "conceptId": "as:work-lifecycle",
+      "definitionStatus": "wulf_approved_public_architecture",
+      "label": "Work lifecycle",
+      "relations": [
+        {
+          "conceptId": "as:outcome-evaluation",
+          "type": "dependsOn"
+        }
+      ]
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000013",
+        "as-claim:2026:000014",
+        "as-claim:2026:000015",
+        "as-claim:2026:000029"
+      ],
+      "conceptId": "as:outcome-evaluation",
+      "definitionStatus": "wulf_approved_public_architecture",
+      "label": "Outcome evaluation",
+      "relations": [
+        {
+          "conceptId": "as:reputation-standing",
+          "type": "dependsOn"
+        }
+      ]
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000016",
+        "as-claim:2026:000017",
+        "as-claim:2026:000018"
+      ],
+      "conceptId": "as:reputation-standing",
+      "definitionStatus": "wulf_approved_public_architecture",
+      "label": "Reputation and standing",
+      "relations": [
+        {
+          "conceptId": "as:events-receipts-integrity",
+          "type": "dependsOn"
+        }
+      ]
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000019",
+        "as-claim:2026:000020",
+        "as-claim:2026:000021"
+      ],
+      "conceptId": "as:events-receipts-integrity",
+      "definitionStatus": "wulf_approved_public_architecture",
+      "label": "Events, receipts, and integrity",
+      "relations": [
+        {
+          "conceptId": "as:authority-revocation-failure",
+          "type": "dependsOn"
+        }
+      ]
+    },
+    {
+      "claimIds": [
+        "as-claim:2026:000022",
+        "as-claim:2026:000023",
+        "as-claim:2026:000024",
+        "as-claim:2026:000030"
+      ],
+      "conceptId": "as:authority-revocation-failure",
+      "definitionStatus": "wulf_approved_public_architecture",
+      "label": "Authority, revocation, and failure",
+      "relations": [
+        {
+          "conceptId": "as:identity-owner-consent",
+          "type": "dependsOn"
+        }
+      ]
+    },
+    {
+      "claimIds": [],
+      "conceptId": "as:proposals-governance",
+      "definitionStatus": "no_public_evidence",
+      "label": "Proposals and governance",
+      "relations": []
+    },
+    {
+      "claimIds": [],
+      "conceptId": "as:privacy-public-projection",
+      "definitionStatus": "no_public_evidence",
+      "label": "Privacy and public projection",
+      "relations": []
+    },
+    {
+      "claimIds": [],
+      "conceptId": "as:adjacent-properties",
+      "definitionStatus": "pointer_only",
+      "label": "Adjacent Kaal properties",
+      "relations": [
+        {
+          "conceptId": "as:identity-owner-consent",
+          "type": "distinctFrom"
+        }
+      ]
+    }
+  ],
+  "releaseId": "kaal-agentic-substrate-research:0.0.0-candidate.12",
+  "schemaVersion": "1.3.0-candidate",
+  "timeless": true
+}

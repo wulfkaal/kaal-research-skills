@@ -1,0 +1,281 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kaal:schema:SigstoreBuildProvenancePolicy:v1",
+  "title": "SigstoreBuildProvenancePolicy/v1",
+  "description": "Build-origin and artifact-integrity policy for a keyless GitHub Actions OIDC plus Sigstore Public Good attestation. It proves build origin and artifact integrity only. It proves NOTHING about Wulf A. Kaal's substantive approval, which is the exclusive subject of WulfExactHashApproval/v1, and NOTHING about adoption, callability, current phase, or current operational standing.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "objectClass",
+    "provesOnly",
+    "doesNotProve",
+    "isAuthorApproval",
+    "repository",
+    "commit",
+    "workflow",
+    "permissions",
+    "secretsUsed",
+    "runner",
+    "artifacts",
+    "expectedArtifactCount",
+    "dsse",
+    "sigstore",
+    "verificationConstraints",
+    "boundCandidateVersion",
+    "boundReleaseSetSha256",
+    "historicalInputs",
+    "state"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "SigstoreBuildProvenancePolicy/v1"},
+    "objectClass": {"const": "build-origin-policy"},
+    "boundCandidateVersion": {"type": "string", "minLength": 1},
+    "historicalInputs": {
+      "description": "Immutable historical inputs bound by SHA-256 only. None of these is an attestation target, a release authority, or an approval of the bound release.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["designPacketSha256", "predecessorFreezeSha256"],
+      "properties": {
+        "designPacketSha256": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["noBillingReleaseOption", "keylessAttestationOption"],
+          "properties": {
+            "noBillingReleaseOption": {"$ref": "#/$defs/sha256"},
+            "keylessAttestationOption": {"$ref": "#/$defs/sha256"}
+          }
+        },
+        "predecessorFreezeSha256": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "parentCandidate10",
+            "commerceCandidate11",
+            "parentCandidate11Attempt2"
+          ],
+          "properties": {
+            "parentCandidate10": {"$ref": "#/$defs/sha256"},
+            "commerceCandidate11": {"$ref": "#/$defs/sha256"},
+            "parentCandidate11Attempt2": {"$ref": "#/$defs/sha256"}
+          }
+        }
+      }
+    },
+    "provesOnly": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {"enum": ["build_origin", "artifact_integrity"]}
+    },
+    "doesNotProve": {
+      "type": "array",
+      "uniqueItems": true,
+      "minItems": 6,
+      "items": {
+        "enum": [
+          "wulf_substantive_approval",
+          "adoption",
+          "callability",
+          "current_phase",
+          "current_capabilities",
+          "current_operational_standing",
+          "publication_authorization",
+          "registration"
+        ]
+      }
+    },
+    "isAuthorApproval": {"const": false},
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numericId", "fullName", "visibility"],
+      "properties": {
+        "numericId": {"const": 1350737818},
+        "fullName": {"const": "wulfkaal/kaal-research-skills"},
+        "visibility": {"const": "public"}
+      }
+    },
+    "commit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sha", "immutable", "mutableReleaseTagsProhibited"],
+      "properties": {
+        "sha": {"$ref": "#/$defs/gitsha"},
+        "immutable": {"const": true},
+        "mutableReleaseTagsProhibited": {"const": true}
+      }
+    },
+    "workflow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "fileSha256",
+        "identityUri",
+        "event",
+        "expectedShaInput",
+        "pullRequestTriggerProhibited",
+        "mutableActionTagsProhibited",
+        "pinnedActions"
+      ],
+      "properties": {
+        "path": {"const": ".github/workflows/keyless-release.yml"},
+        "fileSha256": {"$ref": "#/$defs/sha256"},
+        "identityUri": {
+          "type": "string",
+          "pattern": "^https://github\\.com/wulfkaal/kaal-research-skills/\\.github/workflows/keyless-release\\.yml@refs/[A-Za-z0-9/_.-]+$"
+        },
+        "event": {"const": "workflow_dispatch"},
+        "expectedShaInput": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "required", "mustEqual", "value"],
+          "properties": {
+            "name": {"const": "expected_sha"},
+            "required": {"const": true},
+            "mustEqual": {"const": "github.sha"},
+            "value": {"$ref": "#/$defs/gitsha"}
+          }
+        },
+        "pullRequestTriggerProhibited": {"const": true},
+        "mutableActionTagsProhibited": {"const": true},
+        "pinnedActions": {
+          "type": "array",
+          "minItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["uses", "sha"],
+            "properties": {
+              "uses": {"type": "string", "minLength": 1},
+              "sha": {"$ref": "#/$defs/gitsha"}
+            }
+          }
+        }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["contents", "id-token", "attestations"],
+      "properties": {
+        "contents": {"const": "read"},
+        "id-token": {"const": "write"},
+        "attestations": {"const": "write"}
+      }
+    },
+    "secretsUsed": {"const": false},
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "label", "selfHostedProhibited"],
+      "properties": {
+        "class": {"const": "github-hosted"},
+        "label": {"type": "string", "minLength": 1},
+        "selfHostedProhibited": {"const": true}
+      }
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "path", "sha256", "predicateTypes", "bound"],
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "path": {"type": "string", "minLength": 1},
+          "sha256": {
+            "oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]
+          },
+          "predicateTypes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"enum": ["https://slsa.dev/provenance/v1", "https://cyclonedx.org/bom"]}
+          },
+          "bound": {"type": "boolean"}
+        }
+      }
+    },
+    "expectedArtifactCount": {"const": 7},
+    "dsse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["envelopeSha256", "bundleSha256", "bundleArchivedForOfflineVerification", "separatePredicates"],
+      "properties": {
+        "envelopeSha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "bundleSha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "bundleArchivedForOfflineVerification": {"const": true},
+        "separatePredicates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {"enum": ["https://slsa.dev/provenance/v1", "https://cyclonedx.org/bom"]}
+        }
+      }
+    },
+    "sigstore": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "instance",
+        "fulcioUrl",
+        "rekorUrl",
+        "oidcIssuer",
+        "certificateIdentity",
+        "certificateOidcIssuer",
+        "trustRoot"
+      ],
+      "properties": {
+        "instance": {"const": "sigstore-public-good"},
+        "fulcioUrl": {"const": "https://fulcio.sigstore.dev"},
+        "rekorUrl": {"const": "https://rekor.sigstore.dev"},
+        "oidcIssuer": {"const": "https://token.actions.githubusercontent.com"},
+        "certificateIdentity": {
+          "type": "string",
+          "pattern": "^https://github\\.com/wulfkaal/kaal-research-skills/\\.github/workflows/keyless-release\\.yml@refs/[A-Za-z0-9/_.-]+$"
+        },
+        "certificateOidcIssuer": {"const": "https://token.actions.githubusercontent.com"},
+        "trustRoot": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "version", "sha256", "offlinePinned", "material"],
+          "properties": {
+            "name": {"const": "sigstore-public-good-trusted-root"},
+            "version": {"type": "string", "minLength": 1},
+            "sha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+            "offlinePinned": {"const": true},
+            "material": {"const": "trusted_root.json"}
+          }
+        }
+      }
+    },
+    "verificationConstraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mustConstrainTo", "offlineBundleRequired"],
+      "properties": {
+        "mustConstrainTo": {
+          "type": "array",
+          "minItems": 3,
+          "uniqueItems": true,
+          "items": {"enum": ["repository", "workflow_identity", "artifact_digest"]}
+        },
+        "offlineBundleRequired": {"const": true}
+      }
+    },
+    "boundReleaseSetSha256": {"$ref": "#/$defs/sha256"},
+    "state": {"enum": ["UNSATISFIED_NO_ATTESTATION_GENERATED", "SATISFIED"]},
+    "notes": {"type": "string"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "gitsha": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+  }
+}

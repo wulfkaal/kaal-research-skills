@@ -1,0 +1,51 @@
+{
+  "bindingRule": "Every input below is an immutable historical input bound by SHA-256 only. Nothing below is an attestation target, a release authority, or an approval of this successor.",
+  "designPackets": {
+    "keylessAttestationOption": {
+      "adoptedAlternativeId": "TIMELESS_READ_ONLY_RESEARCH_ONLY__KEYLESS_ATTESTATION",
+      "sha256": "c5211fb16a139deea292702be750858b73c5f8c4238c2e7bfced89ed6c7c2796"
+    },
+    "noBillingReleaseOption": {
+      "adoptedAlternativeId": "TIMELESS_READ_ONLY_RESEARCH_ONLY",
+      "sha256": "34d2bf9d35a3cf70f3032fc20d57b1132554bb423e1937d6b8b81ca6359719c8"
+    }
+  },
+  "excluded": [
+    "ASTAR",
+    "SLAR",
+    "kaal-agentic-commerce-research",
+    "live routes",
+    "GCP",
+    "Cloudflare fallback",
+    "new Ed25519"
+  ],
+  "predecessorFreezes": {
+    "commerceCandidate11": {
+      "freezeReceiptSha256": "196d90df37c2921c317ccb61502e1f0f554f7b07dc68b1b320adab428a532dff",
+      "reboundByThisSuccessor": false
+    },
+    "parentCandidate10": {
+      "freezeReceiptSha256": "82163fdcafb3ba886585c5f5e93140c7875b45c5d09a1f8df20094a358d4db32",
+      "mutatedByThisSuccessor": false,
+      "releaseSetSha256": "98d737c012e6801c1e42abfcc82b64720538d7499a1677ca728f234bdefd07ca"
+    },
+    "parentCandidate12": {
+      "candidateVersion": "0.0.0-candidate.12",
+      "freezeReceiptSha256": "514657659e4373d5dff7a7bffd92f40e563337ee6c3157e3b78a7a25505d0336",
+      "fullTreeSha256": "b73d579ec888d071eeca27230c285404cffcf2b5fe578aceae286fae7dcf3a36",
+      "mutatedByThisSuccessor": false,
+      "role": "skill_byte_source_not_edited"
+    },
+    "protectedCorpus5288": {
+      "indexSha256": "e57542cfd4621e616731e55fd8145e373784df790ffa891539b7f8fa2e2d068c",
+      "mutatedByThisSuccessor": false,
+      "shipped": false
+    }
+  },
+  "schemaVersion": "SuccessorHistoricalInputBinding/v1",
+  "successor": {
+    "authorityModel": "TIMELESS_READ_ONLY_RESEARCH_ONLY",
+    "candidateVersion": "0.0.0-candidate.14",
+    "role": "new_parent_candidate_not_a_mutation_of_any_predecessor"
+  }
+}

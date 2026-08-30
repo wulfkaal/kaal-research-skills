@@ -1,0 +1,21 @@
+{
+  "asOf": "2026-08-29T00:00:00Z",
+  "caseCount": 8,
+  "caseIds": [
+    "dev:timeless:001",
+    "dev:timeless:002",
+    "dev:timeless:003",
+    "dev:timeless:004",
+    "dev:timeless:005",
+    "dev:timeless:006",
+    "dev:timeless:007",
+    "dev:timeless:008"
+  ],
+  "heldOutMaterialIncluded": false,
+  "note": "Development cases only. Sealed held-out and t0 baseline prompt bytes are private, are excluded from every package and every provenance output, and are not read by the build.",
+  "provenance": "generated_open_development_cases_only",
+  "releaseId": "kaal-agentic-substrate-research:0.0.0-candidate.12",
+  "schemaVersion": "DevelopmentEvalManifest/v1",
+  "sealedMaterialIncluded": false,
+  "sourceSnapshotDate": "2026-08-29"
+}

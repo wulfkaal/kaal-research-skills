@@ -1,0 +1,81 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2b4b97a4aff128851a2406a16f440aa8bb4b70c5f7386aa5784a197463b54f38"
+        }
+      ],
+      "name": "kaal-afmr-research",
+      "type": "library",
+      "version": "0.0.0-candidate.14"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "41bedd748cb85e483c949bb3477fecb90d6abd3dde2f5d0ba56c1f8381a336b6"
+        }
+      ],
+      "name": "kaal-agentic-substrate-research",
+      "type": "library",
+      "version": "0.0.0-candidate.14"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "1d2fb982db95bb40a8cab941605244e936220815ebe1b8fdb9e57d8406d502fa"
+        }
+      ],
+      "name": "kaal-open-standing-research",
+      "type": "library",
+      "version": "0.0.0-candidate.14"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "6b01b7912c715351a50a8e255368b0322f9e502961070084dd9eba082fb8da19"
+        }
+      ],
+      "name": "kaal-property-router",
+      "type": "library",
+      "version": "0.0.0-candidate.14"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "9680fcc8bd0224315c74b04b602e47fdbe2e8c03fb51114dd0100576b861d085"
+        }
+      ],
+      "name": "kaal-trustcarry-research",
+      "type": "library",
+      "version": "0.0.0-candidate.14"
+    },
+    {
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "2453fa9848c3c1579660bdd2a8667e34d4f02563e8b2a88fbc0553016b1450de"
+        }
+      ],
+      "name": "kaal-wulf-research",
+      "type": "library",
+      "version": "0.0.0-candidate.14"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "name": "kaal-research-skills",
+      "type": "application",
+      "version": "0.0.0-candidate.14"
+    },
+    "timestamp": "2026-08-30T16:45:00Z"
+  },
+  "specVersion": "1.5",
+  "version": 1
+}

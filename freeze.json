@@ -1,0 +1,47 @@
+{
+  "attestationProduced": false,
+  "authorityModel": "TIMELESS_READ_ONLY_RESEARCH_ONLY",
+  "c10Mutated": false,
+  "candidateId": "kaal-research-suite:0.0.0-candidate.14",
+  "candidateVersion": "0.0.0-candidate.14",
+  "commerceRebound": false,
+  "corpusMutated": false,
+  "createdAt": "2026-08-30T16:45:00Z",
+  "design": {
+    "keylessSha256": "c5211fb16a139deea292702be750858b73c5f8c4238c2e7bfced89ed6c7c2796",
+    "noBillingSha256": "34d2bf9d35a3cf70f3032fc20d57b1132554bb423e1937d6b8b81ca6359719c8"
+  },
+  "excluded": [
+    "kaal-agentic-commerce-research",
+    "ASTAR",
+    "SLAR"
+  ],
+  "gcpBilling": false,
+  "githubReleaseCreated": false,
+  "host": "Wulfs-MacBook-Pro.local",
+  "keysGenerated": false,
+  "liveRoutes": false,
+  "packages": {
+    "kaal-afmr-research": "2b4b97a4aff128851a2406a16f440aa8bb4b70c5f7386aa5784a197463b54f38",
+    "kaal-agentic-substrate-research": "41bedd748cb85e483c949bb3477fecb90d6abd3dde2f5d0ba56c1f8381a336b6",
+    "kaal-open-standing-research": "1d2fb982db95bb40a8cab941605244e936220815ebe1b8fdb9e57d8406d502fa",
+    "kaal-property-router": "6b01b7912c715351a50a8e255368b0322f9e502961070084dd9eba082fb8da19",
+    "kaal-trustcarry-research": "9680fcc8bd0224315c74b04b602e47fdbe2e8c03fb51114dd0100576b861d085",
+    "kaal-wulf-research": "2453fa9848c3c1579660bdd2a8667e34d4f02563e8b2a88fbc0553016b1450de"
+  },
+  "pushIsNotWulfAccept": true,
+  "schemaVersion": "KaalResearchSkillsParentFreeze/v1",
+  "skillSource": "private candidate.12 canonical/skills copied read-only; candidate.12 not mutated",
+  "status": "PUBLIC_CANDIDATE_UNSIGNED_UNATTESTED_NOT_ACCEPT",
+  "tree": {
+    "excludes": [
+      "freeze.json",
+      ".git"
+    ],
+    "fileCount": 129,
+    "method": "sha256 over concatenation of '<fileSha256>  <posixRelativePath>\\n' lines, sorted by path, over every file except freeze.json and any under a .git directory",
+    "sha256": "052850e20892384da2c2d884e5afc90ce0e0bb6ec219998bc866cdb7977b4c3c"
+  },
+  "workOrderSha256": "d0ce81f3bfa19ae76a19bcbc342849ae973d4fc299cab2f7fcf7c72eadb92317",
+  "workflowDispatchRun": false
+}

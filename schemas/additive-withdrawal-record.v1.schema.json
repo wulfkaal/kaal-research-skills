@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:kaal:schema:AdditiveWithdrawalRecord:v1",
+  "title": "AdditiveWithdrawalRecord/v1",
+  "description": "Append-only withdrawal or supersession record for one release. Correction and revocation are additive: nothing is deleted and no prior record is rewritten. 'latest' is a computed projection over the append-only chain and never silently rewrites history.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "objectClass",
+    "recordId",
+    "recordIndex",
+    "priorRecordSha256",
+    "subject",
+    "action",
+    "reasonClass",
+    "reasonText",
+    "effectiveAt",
+    "supersededBy",
+    "provenanceBinding",
+    "approvalBinding",
+    "appendOnly",
+    "deletionPerformed",
+    "historyRewritePerformed"
+  ],
+  "properties": {
+    "schemaVersion": {"const": "AdditiveWithdrawalRecord/v1"},
+    "objectClass": {"const": "additive-withdrawal-record"},
+    "recordId": {"type": "string", "minLength": 1},
+    "recordIndex": {"type": "integer", "minimum": 0},
+    "priorRecordSha256": {
+      "description": "SHA-256 of the exact bytes of record recordIndex-1. Null only for the genesis record.",
+      "oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]
+    },
+    "subject": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["releaseId", "releaseSetSha256", "packages"],
+      "properties": {
+        "releaseId": {"type": "string", "minLength": 1},
+        "releaseSetSha256": {"$ref": "#/$defs/sha256"},
+        "packages": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "sha256"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "sha256": {"$ref": "#/$defs/sha256"}
+            }
+          }
+        }
+      }
+    },
+    "action": {"enum": ["withdraw", "supersede", "errata"]},
+    "reasonClass": {
+      "enum": [
+        "erratum",
+        "superseded_by_later_release",
+        "rights_withdrawal",
+        "security_defect",
+        "provenance_defect",
+        "approval_revoked",
+        "administrative_withdrawal"
+      ]
+    },
+    "reasonText": {"type": "string", "minLength": 1},
+    "effectiveAt": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "supersededBy": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["releaseId", "releaseSetSha256"],
+          "properties": {
+            "releaseId": {"type": "string", "minLength": 1},
+            "releaseSetSha256": {"$ref": "#/$defs/sha256"}
+          }
+        }
+      ]
+    },
+    "provenanceBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policySha256", "bundleSha256", "provenanceOnly"],
+      "properties": {
+        "policySha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]},
+        "bundleSha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]},
+        "provenanceOnly": {"const": true}
+      }
+    },
+    "approvalBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["wulfApprovalSha256", "effective"],
+      "properties": {
+        "wulfApprovalSha256": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/sha256"}]},
+        "effective": {"type": "boolean"}
+      }
+    },
+    "appendOnly": {"const": true},
+    "deletionPerformed": {"const": false},
+    "historyRewritePerformed": {"const": false},
+    "notes": {"type": "string"}
+  },
+  "allOf": [
+    {
+      "description": "A supersession must name its supersessor.",
+      "if": {"properties": {"action": {"const": "supersede"}}, "required": ["action"]},
+      "then": {"properties": {"supersededBy": {"type": "object"}}}
+    },
+    {
+      "description": "The genesis record, and only the genesis record, carries a null prior hash.",
+      "if": {"properties": {"recordIndex": {"const": 0}}, "required": ["recordIndex"]},
+      "then": {"properties": {"priorRecordSha256": {"type": "null"}}},
+      "else": {"properties": {"priorRecordSha256": {"$ref": "#/$defs/sha256"}}}
+    }
+  ],
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

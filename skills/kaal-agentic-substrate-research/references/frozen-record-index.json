@@ -1,0 +1,34 @@
+{
+  "asOf": "2026-08-29T00:00:00Z",
+  "authorityModel": "timeless-read-only-research-only",
+  "correctionModel": "additive_only_AdditiveWithdrawalRecord/v1",
+  "latestIsComputedProjection": true,
+  "liveAuthorityObject": null,
+  "liveRoutes": [],
+  "liveTrustAnchors": [],
+  "property": "agenticsubstrate.org",
+  "recordSets": [
+    {
+      "path": "references/claims.candidate.jsonl",
+      "recordCount": 30,
+      "recordSetId": "claims"
+    },
+    {
+      "path": "references/concept-map.json",
+      "recordCount": 11,
+      "recordSetId": "concept-map"
+    },
+    {
+      "path": "references/architecture.json",
+      "recordCount": 8,
+      "recordSetId": "architecture"
+    }
+  ],
+  "replaces": {
+    "candidate10Interface": "references/trust-anchors.candidate.json",
+    "reason": "live_trust_anchors_removed_no_live_authority_in_timeless_release"
+  },
+  "retrievalPermitted": false,
+  "schemaVersion": "FrozenRecordIndex/v1",
+  "sourceSnapshotDate": "2026-08-29"
+}
